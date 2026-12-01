@@ -1,56 +1,27 @@
 import sqlite3
 
-# Connect to the SQLite database (or create it if it doesn't exist)
-conn = sqlite3.connect('db.db')
+conn = sqlite3.connect('game_db.db')
 cursor = conn.cursor()
 
-difficulty = 'facile'
-monster_name = 'Gobelin'
+difficulty_id = 1          # id dans la table difficultie (1 à 5)
+monster_name = 'Goblin'    # attention : 'Goblin' et pas 'Gobelin' dans ta base
 
-# Execute a query to fetch all monsters with their details
-cursor.execute(f"""SELECT Enemy.nom, Enemy.points_de_vie, Enemy.attaque, vague_enemy.quantite
-FROM vague
-JOIN vague_enemy
-  ON vague.id=vague_enemy.vague_id
-JOIN Enemy
-  ON vague_enemy.enemy_id=Enemy.id
-WHERE vague. = '{difficulty}' AND Enemy.nom = '{monster_name}';
-""")
-monsters = cursor.fetchone()
+cursor.execute("""
+    SELECT DISTINCT Vague.id, Enemy.name, Enemy.hp, Enemy.attack, Enemy.defense
+    FROM Vague
+    JOIN Vague_enemy
+      ON Vague.id = Vague_enemy.id_vague
+    JOIN Enemy
+      ON Vague_enemy.id_enemy = Enemy.name
+    JOIN Vague_difficultie
+      ON Vague.id = Vague_difficultie.id_vague
+    WHERE Vague_difficultie.id_difficultie = ?
+      AND Enemy.name = ?
+""", (difficulty_id, monster_name))
 
-# Print the fetched monsters
-if monsters:
-    nom, points_de_vie, attaque, quantite = monsters
-    print(
-        f"Nom: {nom}, Points de vie: {points_de_vie}, Attaque: {attaque}, Quantité: {quantite}")
+monsters = cursor.fetchall()
 
-# Close the database connection
-conn.close()
-import sqlite3
+for vague_id, nom, hp, attaque, defense in monsters:
+    print(f"Vague {vague_id}  Nom: {nom}, PV: {hp}, Attaque: {attaque}, Défense: {defense}")
 
-# Connect to the SQLite database (or create it if it doesn't exist)
-conn = sqlite3.connect('db.db')
-cursor = conn.cursor()
-
-difficulty = 'facile'
-monster_name = 'Gobelin'
-
-# Execute a query to fetch all monsters with their details
-cursor.execute(f"""SELECT monstre.nom, monstre.points_de_vie, monstre.attaque, vague_monstre.quantite
-FROM vague
-JOIN vague_monstre
-  ON vague.id=vague_monstre.vague_id
-JOIN monstre
-  ON vague_monstre.monstre_id=monstre.id
-WHERE vague.difficulte = '{difficulty}' AND monstre.nom = '{monster_name}';
-""")
-monsters = cursor.fetchone()
-
-# Print the fetched monsters
-if monsters:
-    nom, points_de_vie, attaque, quantite = monsters
-    print(
-        f"Nom: {nom}, Points de vie: {points_de_vie}, Attaque: {attaque}, Quantité: {quantite}")
-
-# Close the database connection
 conn.close()

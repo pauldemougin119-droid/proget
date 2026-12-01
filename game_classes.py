@@ -3,6 +3,7 @@ import random
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional
+
 from affichage import Affichage
 from vues import (OPTIONS_TOUR, VueChargerSauvegarde, VueChoixCible, VueGameOver, VueInfoTour,
                   VueInventaire, VueLeaderboard, VueQuitter, VueSelectionCibleObjet,
