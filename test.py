@@ -8,13 +8,13 @@ difficulty = 'facile'
 monster_name = 'Gobelin'
 
 # Execute a query to fetch all monsters with their details
-cursor.execute(f"""SELECT monstre.nom, monstre.points_de_vie, monstre.attaque, vague_monstre.quantite
+cursor.execute(f"""SELECT Enemy.nom, Enemy.points_de_vie, Enemy.attaque, vague_enemy.quantite
 FROM vague
-JOIN vague_monstre
-  ON vague.id=vague_monstre.vague_id
-JOIN monstre
-  ON vague_monstre.monstre_id=monstre.id
-WHERE vague.difficulte = '{difficulty}' AND monstre.nom = '{monster_name}';
+JOIN vague_enemy
+  ON vague.id=vague_enemy.vague_id
+JOIN Enemy
+  ON vague_enemy.enemy_id=Enemy.id
+WHERE vague. = '{difficulty}' AND Enemy.nom = '{monster_name}';
 """)
 monsters = cursor.fetchone()
 

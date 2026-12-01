@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS "Enemy" (
 
 CREATE TABLE IF NOT EXISTS "Item" (
 	"name" TEXT,
-	"rarity" TEXT,
+	"rarity_id" INTEGER,
 	"item_type" TEXT,
 	FOREIGN KEY ("name") REFERENCES "item_effet"("id_item")
 	ON UPDATE NO ACTION ON DELETE NO ACTION,
@@ -36,6 +36,8 @@ CREATE TABLE IF NOT EXISTS "Vague" (
 	"end" INTEGER,
 	PRIMARY KEY("id"),
 	FOREIGN KEY ("id") REFERENCES "Vague_enemy"("id_vague")
+	ON UPDATE NO ACTION ON DELETE NO ACTION,
+	FOREIGN KEY ("id") REFERENCES "Vague_difficultie"("id_vague")
 	ON UPDATE NO ACTION ON DELETE NO ACTION
 );
 
@@ -67,7 +69,9 @@ CREATE TABLE IF NOT EXISTS "rarity" (
 	"id" INTEGER NOT NULL,
 	"name" TEXT,
 	"drop_rate" NUMERIC,
-	PRIMARY KEY("id")
+	PRIMARY KEY("id"),
+	FOREIGN KEY ("id") REFERENCES "Item"("rarity_id")
+	ON UPDATE NO ACTION ON DELETE NO ACTION
 );
 
 CREATE TABLE IF NOT EXISTS "dropable" (
@@ -141,6 +145,15 @@ CREATE TABLE IF NOT EXISTS "team_save" (
 	"id_save" INTEGER,
 	"id_team" TEXT,
 	PRIMARY KEY("id")
+);
+
+CREATE TABLE IF NOT EXISTS "Vague_difficultie" (
+	"id" INTEGER NOT NULL,
+	"id_vague" INTEGER,
+	"id_difficultie" INTEGER,
+	PRIMARY KEY("id"),
+	FOREIGN KEY ("id_difficultie") REFERENCES "dificultie"("id")
+	ON UPDATE NO ACTION ON DELETE NO ACTION
 );
 
 
@@ -294,3 +307,26 @@ INSERT INTO "Enemy" ("name", "hp", "attack", "defense") VALUES
 ('Orc',            60,  30,  20),
 ('Troll',         100,  40,  35),
 ('Dragon',        250,  70,  50);
+
+
+INSERT INTO "Vague_difficultie" ("id", "id_vague", "id_difficultie") VALUES
+(1, 1, 1),
+(2, 1, 2),
+(3, 2, 1),
+(4, 2, 3),
+(5, 3, 2),
+(6, 3, 4),
+(7, 4, 1),
+(8, 4, 5),
+(9, 5, 3),
+(10, 5, 4),
+(11, 6, 2),
+(12, 6, 5),
+(13, 7, 1),
+(14, 7, 3),
+(15, 8, 4),
+(16, 8, 5),
+(17, 9, 2),
+(18, 9, 3),
+(19, 10, 1),
+(20, 10, 5);

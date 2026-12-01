@@ -1,3 +1,4 @@
+```mermaid
 erDiagram
 	Effet ||--o{ item_effet : references
 	Vague ||--o{ Vague_enemy : references
@@ -14,6 +15,8 @@ erDiagram
 	Item ||--|| item_effet : references
 	Item ||--|| team_save : references
 	rarity ||--o{ Item : references
+	Vague ||--o{ Vague_difficultie : references
+	Vague_difficultie }o--|| dificultie : references
 
 	Character {
 		INTEGER id
@@ -116,4 +119,10 @@ erDiagram
 		INTEGER id
 		INTEGER id_save
 		TEXT(65535) id_team
+	}
+
+	Vague_difficultie {
+		INTEGER id
+		INTEGER id_vague
+		INTEGER id_difficultie
 	}
