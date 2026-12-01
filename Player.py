@@ -22,8 +22,9 @@ class Player:
             return self.teams
     
     def pick_caracter(self,liste_carractere,teams):
+   
         for charreter in liste_carractere:
-            Character(charreter[name],charreter[hp],charreter[defense],charreter[attack])
+            Character(charreter["name"],charreter["hp"],charreter["defense"],charreter["attack"])
         vue_chaarcter=Affichage.display_vue(VueSelectionEquipe(liste_carractere,teams),11)
         return vue_chaarcter
     
