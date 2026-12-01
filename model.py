@@ -5,13 +5,20 @@ Les classes de jeu (game_classes.py) sont construites à partir de ces DTO.
 """
 from dataclasses import dataclass
 from typing import Dict, List, Any, Optional, TYPE_CHECKING
-import sqlite3
-
 if TYPE_CHECKING:
     from game_classes import Enemy, Equipable, Consumable
 
-connexion = sqlite3.connect("game.db")
+import sqlite3
+
+
+
+
+
+connexion = sqlite3.connect("game_db.db")
 curseur = connexion.cursor()
+
+
+connexion.close()
 
 @dataclass
 class CharacterDB:
@@ -41,6 +48,11 @@ class CharacterDB:
     def find_by_name(cls, db, name: str) -> Optional["CharacterDB"]:
         result = db["characters"].find_one({"name": name})
         return cls.from_dict(result) if result else None
+        connexion = sqlite3.connect("game_db.db")
+        curseur = connexion.cursor()
+
+
+        connexion.close()
 
     @classmethod
     def find_all(cls, db) -> List["CharacterDB"]:
