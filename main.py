@@ -3,8 +3,8 @@
 # import enum
 # import pymongo
 # import os
-from game import Game
-from vue import *
+# from game import Game
+# from vues import *
 
 # from rich.console import Console
 # from rich.panel import Panel
@@ -393,30 +393,30 @@ from vue import *
 # 	db = client["game_db"]
 # 	return db
 
-def main():
-	# db = connect_db()	
-	choice=Affichage.display_vue(VueEcranTitre(),4)
+# def main():
+# 	# db = connect_db()	
+# 	choice=Affichage.display_vue(VueEcranTitre(),4)
 
-	lancer_processus(choice)
+# 	lancer_processus(choice)
 
 
 # def close_db():
 # 	client.close()
 
 
-def lancer_processus(choice):
-	game=Game()
-	if choice == 0:
-		game.launch_game()
-	elif choice == 1:
-		game.load_game()
-	elif choice == 2:
-		game.show_leaderboard()
-	elif choice == 3:
-		game.exit()
-	else:
+# def lancer_processus(choice):
+# 	game=Game()
+# 	if choice == 0:
+# 		game.launch_game()
+# 	elif choice == 1:
+# 		game.load_game()
+# 	elif choice == 2:
+# 		game.show_leaderboard()
+# 	elif choice == 3:
+# 		game.exit()
+# 	else:
      
-		print("Choix invalide")
+# 		print("Choix invalide")
 
 
 # # 		2 : Afficher LeaderBoard (DB)
@@ -461,4 +461,38 @@ def lancer_processus(choice):
 # 	afficher_scores(scores)
 
 
-main()
+import os
+
+from pymongo import MongoClient
+
+from affichage import Affichage
+from game_classes import Game, Player, Vague
+from vues import OPTIONS_ECRAN_TITRE, VueEcranTitre
+
+
+def main():
+    client = MongoClient(os.getenv("MONGO_URL"))
+    db = client["game_db"]
+    game = Game(Player("Joueur", 0, [], []), db, Vague(1, [], db))
+
+    try:
+        while True:
+            choix = Affichage.display_vue(
+                VueEcranTitre(), len(OPTIONS_ECRAN_TITRE))
+            quitter = False
+            if choix == 0:
+                quitter = game.LaunchGame()
+            elif choix == 1:
+                quitter = game.LoadGame()
+            elif choix == 2:
+                game.ShowLeaderboard()
+            elif choix == 3 or choix is None:
+                quitter = True
+            if quitter:
+                game.Exit()
+    finally:
+        client.close()
+
+
+if __name__ == "__main__":
+    main()

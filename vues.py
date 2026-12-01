@@ -4,10 +4,9 @@ from rich.columns import Columns
 from rich.layout import Layout
 from typing import Callable
 from affichage import Affichage
-from model import SaveDB, ScoreDB
 
 
-OPTIONS_TOUR = ["Attaquer", "Utiliser un objet", "Passer"]
+OPTIONS_TOUR = ["Attaquer", "Utiliser un objet", "Passer", "Sauvegarder et quitter"]
 OPTIONS_ECRAN_TITRE = ["Nouvelle Partie",
                        "Charger Partie", "Leaderboard", "Quitter"]
 OPTIONS_GAME_OVER = ["Retour à l'écran titre", "Quitter"]
@@ -32,7 +31,6 @@ def create_columns(cols) -> Layout:
 def details_objet(objet) -> str:
 	lignes = [
 		objet.name,
-		objet.description,
 		f"Type : {objet.item_type}",
 		f"Rareté : {objet.rarity}",
 	]
@@ -42,7 +40,8 @@ def details_objet(objet) -> str:
 
 
 def details_sauvegarde(sauvegarde) -> str:
-	lignes = [f"Joueur : {sauvegarde.player_name}", f"Score : {sauvegarde.score}"]
+	lignes = [f"Joueur : {sauvegarde.player_name}", f"Score : {sauvegarde.score}",
+	          f"Vague : {sauvegarde.vague_actuelle}"]
 	lignes += ["", "Équipe"]
 	lignes += [f"{perso.name} - PV {perso.hp}" for perso in sauvegarde.equipe]
 	lignes += ["", "Monstres"]

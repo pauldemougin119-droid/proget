@@ -83,7 +83,6 @@ classDiagram
     class Item {
         <<abstract>>
         +String name
-        +String description
         +int dropRate
         +String rarity
         +String item_type

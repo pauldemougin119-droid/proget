@@ -1,5 +1,5 @@
 from affichage import*
-from vue import *
+from vues import *
 from character import*
 
 class Player:
