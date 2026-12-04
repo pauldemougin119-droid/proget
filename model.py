@@ -6,7 +6,7 @@ Les classes de jeu (game_classes.py) sont construites à partir de ces DTO.
 from dataclasses import dataclass
 from typing import Dict, List, Any, Optional, TYPE_CHECKING
 if TYPE_CHECKING:
-    from game_classes import Enemy, Equipable, Consumable,connexion, cursor
+    from game_classes import Enemy, Equipable, Consumable
 
 import sqlite3
 
@@ -50,6 +50,7 @@ class CharacterDB:
 
     @classmethod
     def find_all(cls, db) -> List["CharacterDB"]:
+        
         return [cls.from_dict(result) for result in db["characters"].find()]
 
 
@@ -87,7 +88,11 @@ class MonsterDB:
 
     @classmethod
     def find_by_name(cls, db, name: str) -> Optional["MonsterDB"]:
-        result = db["monsters"].find_one({"name": name})
+        connexion = sqlite3.connect("game_db.db")
+        cursor = connexion.cursor()
+        cursor.execute("SELECT * FROM monsters WHERE name = ?", (name,))
+        result = cursor.fetchone()
+        connexion.close()
         return cls.from_dict(db, result) if result else None
 
     def to_enemy(self, db, difficulty: "Difficulty") -> "Enemy":
@@ -95,16 +100,34 @@ class MonsterDB:
         from game_classes import Enemy
 
         hp = int(self.hp * difficulty.health_multiplier)
-        return Enemy(
-            name=self.name,
-            hp=hp,
-            max_hp=hp,
-            attack=int(self.attack * difficulty.attack_multiplier),
-            defense=int(self.defense * difficulty.defense_multiplier),
-            dropables=[item.to_game_item(db, difficulty.item_multiplier)
-                       for item in self.dropable]
-        )
-
+        # return Enemy(
+        #     name=self.name,
+        #     hp=hp,
+        #     max_hp=hp,
+        #     attack=int(self.attack * difficulty.attack_multiplier),
+        #     defense=int(self.defense * difficulty.defense_multiplier),
+        #     dropables=[item.to_game_item(db, difficulty.item_multiplier)
+        #                for item in self.dropable]
+        # )
+        connexion = sqlite3.connect("game_db.db")
+        cursor = connexion.cursor() 
+        cursor.execute("""SELECT Enemy.name, Enemy.hp, Enemy.attack, Enemy.defense, difficulty.attack_multiplier, difficulty.defense_multiplier,difficulty.item_multiplier
+                       FROM Item 
+                       JOIN dropable 
+                       ON Item.id = Dropable.id_item 
+                       JOIN Enemy 
+                       ON dropable.id_enemy = Enemy.id
+                       JOIN Vague_enemy
+                       ON Enemy.id = Vague_enemy.id_enemy
+                       JOIN Vague
+                       ON Vague_enemy.id_vague = Vague.id
+                       JOIN Vague_difficultie
+                       ON Vague.id = Vague_difficultie.id_vague
+                       Join Difficultie
+                       ON Vague_difficultie.id_difficultie = Difficultie.id""")
+        
+        result = cursor.fetchone()
+        cursor.close()
 
 @dataclass
 class ScoreDB:
